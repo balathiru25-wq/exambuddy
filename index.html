@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamBuddy AI — Your Last-Minute Study Friend</title>
+  <link href=app.js ref="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+
+    <nav>
+      <div class="logo">
+        <div class="logo-dot"></div>
+        ExamBuddy AI
+      </div>
+      <div class="nav-badge">✦ AI Powered</div>
+    </nav>
+
+    <div class="hero">
+      <div class="hero-tag">✦ Built for last-minute students</div>
+      <h1>Study smarter,<br/>not harder.</h1>
+      <p>Paste your notes, get a crisp summary + predicted exam questions in seconds. Like a friend who actually read the syllabus.</p>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Questions predicted</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">&lt;30s</div>
+          <div class="stat-label">To generate</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Free to use</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-card">
+
+      <div class="tabs">
+        <button class="tab active" id="tab-paste" onclick="switchTab('paste')">
+          ✏️ Paste notes
+        </button>
+        <button class="tab" id="tab-upload" onclick="switchTab('upload')">
+          📁 Upload file
+        </button>
+      </div>
+
+      <div class="input-area" id="paste-panel">
+        <div class="field-label">Your notes / syllabus / topics</div>
+        <textarea id="notes-input" placeholder="Paste anything here — syllabus, textbook paragraphs, bullet points, chapter headings...&#10;&#10;e.g. Chapter 5: Photosynthesis — light dependent reactions, Calvin cycle, chloroplasts..."></textarea>
+        <div class="options-row">
+          <select id="exam-type">
+            <option value="school">School exam</option>
+            <option value="college">College / university</option>
+            <option value="competitive">Competitive exam</option>
+          </select>
+          <select id="difficulty">
+            <option value="easy">Easy questions</option>
+            <option value="medium" selected>Mix of easy + hard</option>
+            <option value="hard">Hard / tricky only</option>
+          </select>
+          <select id="num-questions">
+            <option value="5">5 questions</option>
+            <option value="8" selected>8 questions</option>
+            <option value="12">12 questions</option>
+          </select>
+          <button class="generate-btn" id="gen-btn" onclick="generate()">
+            ✦ Generate
+          </button>
+        </div>
+      </div>
+
+      <div class="input-area" id="upload-panel" style="display:none;">
+        <div class="field-label">Upload your notes file</div>
+        <div class="upload-area" onclick="document.getElementById('file-input').click()">
+          <div class="upload-icon">📄</div>
+          <h3>Drop your file here</h3>
+          <p>Supports .txt files — click to browse</p>
+        </div>
+        <input type="file" id="file-input" style="display:none" accept=".txt" onchange="handleFile(event)" />
+        <div class="file-picked" id="file-picked">✓ <span id="file-name-label"></span></div>
+        <div class="options-row" style="margin-top:16px;">
+          <select id="exam-type-2">
+            <option value="school">School exam</option>
+            <option value="college">College / university</option>
+            <option value="competitive">Competitive exam</option>
+          </select>
+          <select id="num-questions-2">
+            <option value="5">5 questions</option>
+            <option value="8" selected>8 questions</option>
+            <option value="12">12 questions</option>
+          </select>
+          <button class="generate-btn" id="gen-btn-2" onclick="generate()" disabled>
+            ✦ Generate
+          </button>
+        </div>
+      </div>
+
+      <div class="loading-bar" id="loading-bar">
+        <div class="loading-label">
+          <div class="spinner"></div>
+          <span id="loading-text">Reading your notes...</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="results" id="results">
+
+        <div class="result-section">
+          <div class="section-header">
+            <div class="section-icon">📝</div>
+            <div>
+              <div class="section-title">Quick Summary</div>
+              <div class="section-sub">Key points to remember</div>
+            </div>
+          </div>
+          <ul class="summary-list" id="summary-list"></ul>
+        </div>
+
+        <div class="result-section">
+          <div class="section-header">
+            <div class="section-icon">🎯</div>
+            <div>
+              <div class="section-title">Predicted Exam Questions</div>
+              <div class="section-sub">Tap "Show answer" to reveal model answer</div>
+            </div>
+          </div>
+          <div id="questions-list"></div>
+          <button class="reset-btn" onclick="resetApp()">↩ Start over</button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="app-footer">
+      Made with <span>♥</span> for students — ExamBuddy AI &copy; 2025
+    </div>
+
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
